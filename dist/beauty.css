@@ -100,6 +100,7 @@
     --beauty-callout-background: var(--beauty-surface);
     --beauty-callout-border: 1px solid var(--beauty-heading);
     --beauty-lead-margin-block: var(--beauty-block-start) var(--beauty-space);
+    --beauty-lead-color: currentColor;
     --beauty-lead-weight: var(--beauty-font-weight);
     --beauty-stat-size: clamp(2.5rem, 12vw, 3.5rem);
     --beauty-stat-color: var(--beauty-link);
@@ -714,6 +715,7 @@
 
   :where(.beauty-lead):where(:not(.not-beauty, .not-beauty *)) {
     margin-block: var(--beauty-lead-margin-block);
+    color: var(--beauty-lead-color);
     font-size: 1.25em;
     font-weight: var(--beauty-lead-weight);
     line-height: 1.5;

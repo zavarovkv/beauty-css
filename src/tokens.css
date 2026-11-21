@@ -99,6 +99,7 @@
   --beauty-callout-background: var(--beauty-surface);
   --beauty-callout-border: 1px solid var(--beauty-heading);
   --beauty-lead-margin-block: var(--beauty-block-start) var(--beauty-space);
+  --beauty-lead-color: currentColor;
   --beauty-lead-weight: var(--beauty-font-weight);
   --beauty-stat-size: clamp(2.5rem, 12vw, 3.5rem);
   --beauty-stat-color: var(--beauty-link);

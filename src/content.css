@@ -609,6 +609,7 @@
 /* Optional editorial treatments; semantic HTML remains the default. */
 :where(.beauty-lead) {
   margin-block: var(--beauty-lead-margin-block);
+  color: var(--beauty-lead-color);
   font-size: 1.25em;
   font-weight: var(--beauty-lead-weight);
   line-height: 1.5;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `--beauty-lead-color` for enlarged lead paragraphs. The default inherits the surrounding text color.
+
 - Add `--beauty-dropcap-color` to customize the initial in either CSS entry. It inherits the paragraph color by default.
 
 - Add `beauty-footnote-number` for a native return link at the start of a note. Notes with an inline number use it as their list marker.

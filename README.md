@@ -255,6 +255,7 @@ sizing. H3–H6 retain the browser's native hierarchy.
 | `--beauty-rule-border`         | `1px solid var(--beauty-border)`                           | Horizontal rule border              |
 | `--beauty-callout-background`  | `var(--beauty-surface)`                                    | Callout surface                     |
 | `--beauty-callout-border`      | `1px solid var(--beauty-heading)`                          | Callout leading rule                |
+| `--beauty-lead-color`          | `currentColor`                                             | Lead paragraph color                |
 | `--beauty-lead-weight`         | `var(--beauty-font-weight)`                                | Lead paragraph weight               |
 | `--beauty-caption-align`       | `start`                                                    | Standalone caption alignment        |
 | `--beauty-caption-style`       | `normal`                                                   | Standalone caption font style       |
