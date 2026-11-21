@@ -611,13 +611,13 @@
       --beauty-surface: #f5f6f7;
       --beauty-mark: #fff0b3;
       color-scheme: light;
-      color: #000;
-      background: #fff;
+      color: var(--beauty-text);
+      background: var(--beauty-background);
     }
 
     :where(.beauty) :where(h1, h2, h3, h4, h5, h6):where(:not(.not-beauty, .not-beauty *)) {
       break-after: avoid;
-      color: #000;
+      color: var(--beauty-heading);
     }
 
     :where(.beauty) :where(p, li):where(:not(.not-beauty, .not-beauty *)) {
@@ -626,7 +626,7 @@
     }
 
     :where(.beauty) :where(a):where(:not(.not-beauty, .not-beauty *)) {
-      color: #000;
+      color: var(--beauty-link);
     }
 
     :where(.beauty) :where(pre):where(:not(.not-beauty, .not-beauty *)) {

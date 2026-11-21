@@ -261,14 +261,28 @@ test("print wraps long code and sample output in both entries without changing s
   }
 });
 
-test("print restores a light page after an explicit dark choice", async ({ page }) => {
-  await page.goto("/examples/classless.html");
-  await page.locator("html").evaluate((element) => {
-    element.dataset.theme = "dark";
-  });
-  await page.emulateMedia({ media: "print" });
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(page.locator("#paragraph")).toHaveCSS("color", "rgb(0, 0, 0)");
+test("both entries restore the print palette and honor consumer overrides", async ({ page }) => {
+  for (const [entry, root, surface] of [
+    ["classless", "html", "body"],
+    ["prose", "#prose", "#prose"],
+  ]) {
+    await page.goto(`/examples/${entry}.html`);
+    await page.locator(root).evaluate((node) => {
+      node.dataset.theme = "dark";
+    });
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(surface)).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator("#paragraph")).toHaveCSS("color", "rgb(0, 0, 0)");
+    await page.addStyleTag({
+      content: `@media print { ${root} {
+      --beauty-text: #222; --beauty-heading: #111; --beauty-link: #123; --beauty-background: #eee;
+    } }`,
+    });
+    await expect(page.locator(surface)).toHaveCSS("background-color", "rgb(238, 238, 238)");
+    await expect(page.locator("#paragraph")).toHaveCSS("color", "rgb(34, 34, 34)");
+    await expect(page.locator("#fixture-title")).toHaveCSS("color", "rgb(17, 17, 17)");
+    await expect(page.locator("#content-link")).toHaveCSS("color", "rgb(17, 34, 51)");
+  }
 });
 
 for (const scheme of ["light", "dark"]) {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Honor print palette overrides for body text, headings, links and the paper background in both CSS entries.
+
 - Add `--beauty-lead-color` for enlarged lead paragraphs. The default inherits the surrounding text color.
 
 - Add `--beauty-dropcap-color` to customize the initial in either CSS entry. It inherits the paragraph color by default.

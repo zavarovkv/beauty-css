@@ -16,7 +16,7 @@ Created by **[Konstantin Zavarov](https://zavarov.com/)**.
 
 - **Made for reading.** A comfortable type scale, useful spacing and clear content hierarchy.
 - **Two ways to use it.** Style a whole page or a single `.beauty` content container.
-- **Small by design.** Under 5 KiB gzip per minified entry, with no runtime dependencies.
+- **Small by design.** At most 5.25 KiB gzip per minified entry, with no runtime dependencies.
 - **Your HTML, your fonts.** Semantic elements, native controls and the font family you choose.
 - **Easy to customize.** Named CSS variables and a low-priority cascade layer.
 - **Light, dark and print.** System-aware colors, an explicit theme choice and practical print styles.
@@ -675,7 +675,7 @@ After editing a source file, rebuild it with `npm run build` and `npm run build:
 | `docs/`    | Architecture and release process                                 |
 
 `npm run build` generates readable/minified classless and prose files. Parsed selectors are scoped
-with PostCSS; Lightning CSS validates and minifies the results. Each minified entry stays below 5 KiB gzip.
+with PostCSS; Lightning CSS validates and minifies the results. The [distribution manifest](dist/manifest.json) records exact sizes and checksums.
 `dist/manifest.json` records version, byte/gzip sizes, SHA-256 and SHA-384 integrity values.
 
 The npm package contains only source CSS, distributables, README, changelog and license. Build,
