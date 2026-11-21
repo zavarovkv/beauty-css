@@ -111,6 +111,7 @@
     --beauty-caption-style: normal;
     --beauty-caption-margin: .6em 0 var(--beauty-space);
     --beauty-caption-gap: .5em;
+    --beauty-dropcap-color: currentColor;
     --beauty-dropcap-font: var(--beauty-heading-font);
     --beauty-dropcap-weight: var(--beauty-heading-weight);
     --beauty-dropcap-lines: 3;
@@ -648,6 +649,7 @@
         var(--beauty-dropcap-lines);
         initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise))
         round(up, calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise)), 1);
+        color: var(--beauty-dropcap-color);
         font-family: var(--beauty-dropcap-font);
         font-weight: var(--beauty-dropcap-weight);
         margin-block-start: calc(-1 * var(--beauty-dropcap-rise) * 1lh);

@@ -539,7 +539,7 @@ Add `beauty-dropcap` to a reading container that starts with an ordinary paragra
 Only the first direct child paragraph is eligible. A heading, quotation, list or
 figure before it prevents the treatment; note, caption, fine-print and
 `data-typography="off"` paragraphs are excluded. Choose openings with enough prose
-to wrap around the initial; short paragraphs still reserve its full height. The letter keeps the paragraph color and uses native
+to wrap around the initial; short paragraphs still reserve its full height. By default the letter inherits the paragraph color. It uses native
 `initial-letter` shaping: three lines, reduced to two at 48rem and below. The word
 is never split into separate DOM nodes. Print and browsers without `initial-letter`
 (including its WebKit-prefixed form) keep ordinary text. No font or script is loaded.
@@ -551,6 +551,7 @@ grow with the initial; preview punctuation and inline decorations before opting 
 
 | Variable                       | Default                        | Purpose                             |
 | ------------------------------ | ------------------------------ | ----------------------------------- |
+| `--beauty-dropcap-color`       | `currentColor`                 | Initial color                       |
 | `--beauty-dropcap-font`        | `var(--beauty-heading-font)`   | Initial font family                 |
 | `--beauty-dropcap-weight`      | `var(--beauty-heading-weight)` | An available font weight            |
 | `--beauty-dropcap-lines`       | `3`                            | Desktop line count                  |

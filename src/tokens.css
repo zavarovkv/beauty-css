@@ -110,6 +110,7 @@
   --beauty-caption-style: normal;
   --beauty-caption-margin: 0.6em 0 var(--beauty-space);
   --beauty-caption-gap: 0.5em;
+  --beauty-dropcap-color: currentColor;
   --beauty-dropcap-font: var(--beauty-heading-font);
   --beauty-dropcap-weight: var(--beauty-heading-weight);
   --beauty-dropcap-lines: 3;

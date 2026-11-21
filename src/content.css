@@ -524,6 +524,7 @@
       initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise))
         round(up, calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise)), 1);
       margin-block-start: calc(-1 * var(--beauty-dropcap-rise) * 1lh);
+      color: var(--beauty-dropcap-color);
       font-family: var(--beauty-dropcap-font);
       font-weight: var(--beauty-dropcap-weight);
       font-style: normal;
