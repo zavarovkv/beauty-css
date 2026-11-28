@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep the line after a raised drop cap flush with the paragraph margin in Chrome.
+
 - Honor print palette overrides for body text, headings, links and the paper background in both CSS entries.
 
 - Add `--beauty-lead-color` for enlarged lead paragraphs. The default inherits the surrounding text color.

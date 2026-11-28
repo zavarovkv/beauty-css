@@ -39,9 +39,9 @@ of an opted-in container. Fonts stay consumer-owned; unsupported engines and pri
 ordinary text without markup rewriting. The optional block-end margin token adjusts
 only the exclusion area; consumers must check descender clearance for their fonts.
 The optional rise adds to the initial's size while preserving the configured sink
-line and short-paragraph containment. Standard shaping uses an explicitly rounded-up sink and a line-relative negative
-start margin; prefixed WebKit shaping uses the intended sink directly. This keeps
-fractional initials on the intended baseline without Blink's whole-line text shift.
+line and short-paragraph containment. The standard property uses its automatic
+sink so a fractional rise does not indent the next line. Prefixed WebKit uses the
+configured line count explicitly.
 Do not add transforms, browser detection or consumer-specific pixel offsets.
 
 Opening punctuation and numeric variants are optional editorial helpers. Consumers identify

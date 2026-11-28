@@ -26,10 +26,8 @@ for (const entry of ["classless", "prose"]) {
           "normal"
         );
       });
-    const standard = await page.evaluate(() => CSS.supports("initial-letter:3 round(up,3,1)"));
     const supported = await page.evaluate(
-      () =>
-        CSS.supports("initial-letter:3 round(up,3,1)") || CSS.supports("-webkit-initial-letter:3"),
+      () => CSS.supports("initial-letter:3") || CSS.supports("-webkit-initial-letter:3"),
     );
     for (const rise of [0, 0.5]) {
       await page.locator("#dropcap-fixture").evaluate((root, rise) => {
@@ -42,10 +40,9 @@ for (const entry of ["classless", "prose"]) {
           const sink = width > 768 ? 3 : 2;
           const actual = await value(initial);
           if (supported) {
-            // Chromium preserves an explicit sink equal to the size; WebKit omits it.
             const [size, explicitSink] = actual.split(" ").map(Number);
             expect(size).toBe(sink + rise);
-            expect(explicitSink ?? Math.floor(size)).toBe(standard ? Math.ceil(sink + rise) : sink);
+            expect(explicitSink ?? Math.floor(size)).toBe(sink);
           } else {
             expect(actual).toBe("normal");
           }

@@ -643,7 +643,7 @@
   }
 
   @media screen {
-    @supports (initial-letter: 3 round(up, 3, 1)) or (-webkit-initial-letter: 3) {
+    @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
       :where(.beauty-dropcap > p:first-child:not(.beauty-note, .beauty-caption, .beauty-fine-print, [data-typography="off"])):where(:not(.not-beauty, .not-beauty *)) {
         min-block-size: calc(var(--beauty-dropcap-lines) * 1lh);
       }
@@ -651,8 +651,7 @@
       :where(.beauty-dropcap > p:first-child:not(.beauty-note, .beauty-caption, .beauty-fine-print, [data-typography="off"])):where(:not(.not-beauty, .not-beauty *)):first-letter {
         -webkit-initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise))
         var(--beauty-dropcap-lines);
-        initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise))
-        round(up, calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise)), 1);
+        initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise));
         color: var(--beauty-dropcap-color);
         font-family: var(--beauty-dropcap-font);
         font-weight: var(--beauty-dropcap-weight);
