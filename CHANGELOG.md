@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Keep the line after a raised drop cap flush with the paragraph margin in Chrome.
+- Raised drop caps keep their lower edge on the configured baseline and release the next line to the paragraph margin.
 
 - Honor print palette overrides for body text, headings, links and the paper background in both CSS entries.
 

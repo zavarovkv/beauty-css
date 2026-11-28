@@ -648,14 +648,21 @@
       :where(.beauty) :where(.beauty-dropcap > p:first-child:not(.beauty-note, .beauty-caption, .beauty-fine-print, [data-typography="off"])):where(:not(.not-beauty, .not-beauty *)):first-letter {
         -webkit-initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise))
         var(--beauty-dropcap-lines);
-        initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise));
+        initial-letter: var(--beauty-dropcap-lines);
         color: var(--beauty-dropcap-color);
         font-family: var(--beauty-dropcap-font);
         font-weight: var(--beauty-dropcap-weight);
-        margin-block-start: calc(-1 * var(--beauty-dropcap-rise) * 1lh);
         margin-block-end: var(--beauty-dropcap-margin-block-end);
         margin-inline-end: var(--beauty-dropcap-gap);
         font-style: normal;
+      }
+    }
+
+    @supports (initial-letter: 2) {
+      :where(.beauty) :where(.beauty-dropcap > p:first-child:not(.beauty-note, .beauty-caption, .beauty-fine-print, [data-typography="off"])):where(:not(.not-beauty, .not-beauty *)):first-letter {
+        font-size-adjust: cap-height
+        calc(1cap / 1em + var(--beauty-dropcap-lines) * 1lh / 1em - 1lh / 1em +
+            var(--beauty-dropcap-rise) * 1lh / 1em);
       }
     }
   }

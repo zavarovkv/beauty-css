@@ -39,9 +39,10 @@ of an opted-in container. Fonts stay consumer-owned; unsupported engines and pri
 ordinary text without markup rewriting. The optional block-end margin token adjusts
 only the exclusion area; consumers must check descender clearance for their fonts.
 The optional rise adds to the initial's size while preserving the configured sink
-line and short-paragraph containment. The standard property uses its automatic
-sink so a fractional rise does not indent the next line. Prefixed WebKit uses the
-configured line count explicitly.
+line and short-paragraph containment. The standard property sets the sink in whole
+lines. Where cap-height adjustment and CSS length division are available, the glyph
+grows above that baseline by the requested fraction of the line height. Older
+engines keep the whole-line initial. Prefixed WebKit sizes the raised glyph natively.
 Do not add transforms, browser detection or consumer-specific pixel offsets.
 
 Opening punctuation and numeric variants are optional editorial helpers. Consumers identify

@@ -40,8 +40,9 @@ for (const entry of ["classless", "prose"]) {
           const sink = width > 768 ? 3 : 2;
           const actual = await value(initial);
           if (supported) {
+            const standard = await page.evaluate(() => CSS.supports("initial-letter:2"));
             const [size, explicitSink] = actual.split(" ").map(Number);
-            expect(size).toBe(sink + rise);
+            expect(size).toBe(standard ? sink : sink + rise);
             expect(explicitSink ?? Math.floor(size)).toBe(sink);
           } else {
             expect(actual).toBe("normal");

@@ -518,15 +518,33 @@
     )::first-letter {
       -webkit-initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise))
         var(--beauty-dropcap-lines);
-      /* The automatic sink keeps a fractional rise from reserving another line. */
-      initial-letter: calc(var(--beauty-dropcap-lines) + var(--beauty-dropcap-rise));
-      margin-block-start: calc(-1 * var(--beauty-dropcap-rise) * 1lh);
+      initial-letter: var(--beauty-dropcap-lines);
       color: var(--beauty-dropcap-color);
       font-family: var(--beauty-dropcap-font);
       font-weight: var(--beauty-dropcap-weight);
       font-style: normal;
       margin-inline-end: var(--beauty-dropcap-gap);
       margin-block-end: var(--beauty-dropcap-margin-block-end);
+    }
+  }
+
+  /* Keep the sink on a whole baseline while sizing the ink independently.
+     Prefixed WebKit does both through its native fractional initial. */
+  @supports (initial-letter: 2) {
+    :where(
+      .beauty-dropcap
+        > p:first-child:not(
+          .beauty-note,
+          .beauty-caption,
+          .beauty-fine-print,
+          [data-typography="off"]
+        )
+    )::first-letter {
+      font-size-adjust: cap-height
+        calc(
+          1cap / 1em + var(--beauty-dropcap-lines) * 1lh / 1em - 1lh / 1em +
+            var(--beauty-dropcap-rise) * 1lh / 1em
+        );
     }
   }
 }
