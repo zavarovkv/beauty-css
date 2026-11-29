@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Hide the scrollbar on wide table wrappers while preserving native horizontal scrolling.
+
 - Align column headings to the bottom rule and tighten their line spacing. Add `beauty-align-end` to align dates or numbers with their column heading.
 
 - Raised drop caps keep their lower edge on the configured baseline and release the next line to the paragraph margin.

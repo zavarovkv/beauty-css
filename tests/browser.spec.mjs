@@ -157,6 +157,15 @@ for (const path of ["/examples/classless.html", "/examples/prose.html"]) {
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
+      const scroller = page.locator(".beauty-scroll").filter({ has: page.locator("#wide-table") });
+      await expect(scroller).toHaveCSS("scrollbar-width", "none");
+      if (width === 320) {
+        await scroller.focus();
+        await page.keyboard.press("ArrowRight", { delay: 120 });
+        await expect
+          .poll(() => scroller.evaluate((element) => element.scrollLeft))
+          .toBeGreaterThan(0);
+      }
       const headers = page.locator("#wide-table thead th");
       await headers.nth(1).evaluate((cell) => {
         cell.innerHTML = "Last<br>visit";

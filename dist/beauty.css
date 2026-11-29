@@ -565,6 +565,14 @@
     overflow-x: auto;
   }
 
+  :where(.beauty-scroll:has( > table)):where(:not(.not-beauty, .not-beauty *)) {
+    scrollbar-width: none;
+  }
+
+  :where(.beauty-scroll:has( > table)):where(:not(.not-beauty, .not-beauty *))::-webkit-scrollbar {
+    display: none;
+  }
+
   :where(.beauty-scroll > table, .beauty-scroll > pre):where(:not(.not-beauty, .not-beauty *)) {
     margin-block-end: 0;
   }

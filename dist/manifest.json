@@ -3,28 +3,28 @@
   "version": "0.5.0-dev.0",
   "files": {
     "beauty.css": {
-      "bytes": 35137,
-      "gzip": 5651,
-      "sha256": "35ae5c26003ffe36312aff0a8fe5c063abb4d46c53a9741ad1a99cbf0a807d44",
-      "integrity": "sha384-QPYZeJXPDuK9Tb+nRjRusNh4r8Cn60vX1CH/jj3fGlLj1CCt3CSkjmJdRe3f6+sb"
+      "bytes": 35374,
+      "gzip": 5681,
+      "sha256": "88fbde3fe9591069f09082dcb288d2b3125bbbecfa687ae07988c4c603295c54",
+      "integrity": "sha384-PkBlFUW4QEm6Z6OtzP9wPrburrzw96l4LHRM2IFO0M7f4f7lOViBZ5kAtcLLC8pF"
     },
     "beauty.min.css": {
-      "bytes": 29388,
-      "gzip": 5305,
-      "sha256": "523bb7d8f41c6fcce1b74d9353f22e5decf14175e717a8d1786a452cb7d5f92a",
-      "integrity": "sha384-x8lC3gwY6IWtBh2ldgX0Gkud07UYzhMqkdNIyKZu9bMoAd8eYUcTLSaQcoDmE/lV"
+      "bytes": 29589,
+      "gzip": 5332,
+      "sha256": "8441c89ab3c8be1deb902d87d70c2a5523604f1edd2917828db31710d8707f5e",
+      "integrity": "sha384-2e3UYPahiYwJB+8SkBo+TfJhK0L7j/y285aRixevMZ7LMrsrxEoyq62XeGAMqNUD"
     },
     "beauty.prose.css": {
-      "bytes": 36472,
-      "gzip": 5566,
-      "sha256": "5383b8f0267d09bb40a55da29f633859a3ca671d927be0db5d19e2f94908abe8",
-      "integrity": "sha384-bZOF3lyLPxBqvesuWmKFgxUefk0eK9GohpXE76ri9V3m4kXzuCO6Tir1ZtZ3FJn2"
+      "bytes": 36741,
+      "gzip": 5598,
+      "sha256": "26cd1c9bab44b2d5ca33f9fdea479131162e452cf384520ac6052735f46e6bb3",
+      "integrity": "sha384-a38ifY08tid0yJifqgLu7NwXvM9cIeADhk+WEIrySzwr2VRcyjFbhvfKtUWZccqZ"
     },
     "beauty.prose.min.css": {
-      "bytes": 30918,
-      "gzip": 5243,
-      "sha256": "62fe3b20c6ef5249c5c8d300f0e4c14a050a976d3c2408ac48db438e3b020bcf",
-      "integrity": "sha384-Rmjj0xhE1y+bqdlcvTWBBZoX82x4xwfIE3BL2sm81lMoNJ0e5DR2HnEWN37f4N44"
+      "bytes": 31151,
+      "gzip": 5271,
+      "sha256": "38052d43b5cefac2008e4c2e78affeef81fb7f032c97a08c15f1faaf1c3ec74c",
+      "integrity": "sha384-IfMmAwYQSEOcRzZ+nG1XRCy0mzAD3W86aIXc9cQol9WQX8wn9E+y/dGn60VPPqsc"
     }
   }
 }

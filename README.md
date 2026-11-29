@@ -460,7 +460,8 @@ library ships no JavaScript. The demo includes a small optional example.
 ## Wide content and accessibility
 
 Wide code blocks scroll locally. Add `tabindex="0"` to overflowing `<pre>` elements for keyboard
-access. For wide tables, provide a focusable wrapper with an accessible name:
+access. Wide tables scroll horizontally by touch, trackpad or keyboard with the scrollbar hidden.
+Give the table wrapper an accessible name and keyboard focus:
 
 ```html
 <h2 id="results">Results</h2>

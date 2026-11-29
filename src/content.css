@@ -413,6 +413,14 @@
   overflow-x: auto;
 }
 
+:where(.beauty-scroll:has(> table)) {
+  scrollbar-width: none;
+}
+
+:where(.beauty-scroll:has(> table))::-webkit-scrollbar {
+  display: none;
+}
+
 :where(.beauty-scroll > table, .beauty-scroll > pre) {
   margin-block-end: 0;
 }
