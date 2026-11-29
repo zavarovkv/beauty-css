@@ -198,10 +198,10 @@ H<sub>2</sub>O · x<sup>2</sup> · <small>${t("небольшое уточнен
           html: `<div class="beauty-scroll" role="region" aria-label="${t("Файлы библиотеки", "Library files")}" tabindex="0">
   <table>
     <caption>${t("Два способа подключения", "Two ways to add Beauty")}</caption>
-    <thead><tr><th scope="col">${t("Файл", "File")}</th><th scope="col">${t("Область действия", "Scope")}</th><th scope="col">${t("Класс", "Class")}</th></tr></thead>
+    <thead><tr><th scope="col">${t("Файл", "File")}</th><th scope="col">${t("Область действия", "Scope")}</th><th scope="col" class="beauty-align-end">${t("Класс", "Class")}</th></tr></thead>
     <tbody>
-      <tr><th scope="row">beauty.min.css</th><td>${t("Вся страница", "Whole page")}</td><td>—</td></tr>
-      <tr><th scope="row">beauty.prose.min.css</th><td>${t("Контейнер", "Container")}</td><td>.beauty</td></tr>
+      <tr><th scope="row" class="beauty-nowrap">beauty.min.css</th><td>${t("Вся страница", "Whole page")}</td><td class="beauty-align-end">—</td></tr>
+      <tr><th scope="row" class="beauty-nowrap">beauty.prose.min.css</th><td>${t("Контейнер", "Container")}</td><td class="beauty-align-end">.beauty</td></tr>
     </tbody>
   </table>
 </div>`,

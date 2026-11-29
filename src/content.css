@@ -373,12 +373,18 @@
   vertical-align: top;
 }
 
+:where(.beauty-align-end) {
+  text-align: end;
+}
+
 :where(th) {
   color: var(--beauty-heading);
   font-weight: var(--beauty-heading-weight);
 }
 
 :where(thead th) {
+  vertical-align: bottom;
+  line-height: 1.2;
   padding-block-end: var(--beauty-table-header-gap);
   border-block-end-color: currentColor;
 }

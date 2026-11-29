@@ -339,7 +339,7 @@ without changing navigation, controls or a surrounding application's layout. Pag
 balance their lines; section headings (`h2`–`h6`) wrap naturally instead of moving words early
 to balance line lengths. Paragraphs and list items use the browser's `pretty` wrapping when supported, and
 semantic `time` elements keep dates together. Older engines retain their normal wrapping.
-Use `beauty-nowrap` for short values such as a number with its unit. These are native CSS rules;
+Use `beauty-nowrap` for values that should stay together, such as an email address or a number with its unit. These are native CSS rules;
 no text rewriting or JavaScript is used.
 
 | Variable                        | Default   | Purpose                                     |
@@ -430,10 +430,11 @@ image captions keep their own alignment. The decorative dash can be hidden from 
 
 ### Tables
 
-Column headings in `<thead>` sit close to a thin, 1px rule that follows the heading
-text color in both schemes. On screens with a pixel ratio of 2 or higher, this rule
+Column headings in `<thead>` use a 1.2 line height. Their last lines align just above
+a thin, 1px rule in the heading text color. On screens with a pixel ratio of 2 or higher, this rule
 uses 0.5 CSS px; printing retains 1px. Body-row separators remain muted. All semantic tables
-share this treatment in classless and prose mode; no extra class is required.
+share this treatment in classless and prose mode. Set `beauty-align-end` on the heading and data
+cells of a date or numeric column to align the entire column to its inline end.
 
 | Variable                      | Default         | Purpose                                  |
 | ----------------------------- | --------------- | ---------------------------------------- |

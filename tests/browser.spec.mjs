@@ -157,6 +157,25 @@ for (const path of ["/examples/classless.html", "/examples/prose.html"]) {
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
+      const headers = page.locator("#wide-table thead th");
+      await headers.nth(1).evaluate((cell) => {
+        cell.innerHTML = "Last<br>visit";
+      });
+      const geometry = await headers.evaluateAll((cells) =>
+        cells.map((cell) => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          const lines = Array.from(range.getClientRects()).filter((rect) => rect.width > 0);
+          return { top: lines[0].top, bottom: lines.at(-1).bottom };
+        }),
+      );
+      expect(geometry[1].top).toBeLessThan(geometry[0].top);
+      expect(Math.abs(geometry[1].bottom - geometry[0].bottom)).toBeLessThan(1);
+      const leading = await headers.first().evaluate((cell) => {
+        const style = getComputedStyle(cell);
+        return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+      });
+      expect(leading).toBeCloseTo(1.2, 2);
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         scroll: document.documentElement.scrollWidth,

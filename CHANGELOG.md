@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align column headings to the bottom rule and tighten their line spacing. Add `beauty-align-end` to align dates or numbers with their column heading.
+
 - Raised drop caps keep their lower edge on the configured baseline and release the next line to the paragraph margin.
 
 - Honor print palette overrides for body text, headings, links and the paper background in both CSS entries.

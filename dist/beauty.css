@@ -525,14 +525,20 @@
     vertical-align: top;
   }
 
+  :where(.beauty-align-end):where(:not(.not-beauty, .not-beauty *)) {
+    text-align: end;
+  }
+
   :where(th):where(:not(.not-beauty, .not-beauty *)) {
     color: var(--beauty-heading);
     font-weight: var(--beauty-heading-weight);
   }
 
   :where(thead th):where(:not(.not-beauty, .not-beauty *)) {
+    vertical-align: bottom;
     border-block-end-color: currentColor;
     padding-block-end: var(--beauty-table-header-gap);
+    line-height: 1.2;
   }
 
   @media screen and (resolution >= 2x) {
