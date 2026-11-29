@@ -431,8 +431,8 @@ image captions keep their own alignment. The decorative dash can be hidden from 
 ### Tables
 
 Column headings in `<thead>` use a 1.2 line height. Their last lines align just above
-a thin, 1px rule in the heading text color. On screens with a pixel ratio of 2 or higher, this rule
-uses 0.5 CSS px; printing retains 1px. Body-row separators remain muted. All semantic tables
+a rule in the heading text color. Body rows use the muted border color. Both rules are 1 CSS px
+on standard screens and in print, and 0.5 CSS px on screens with a pixel ratio of 2 or higher. All semantic tables
 share this treatment in classless and prose mode. Set `beauty-align-end` on the heading and data
 cells of a date or numeric column to align the entire column to its inline end.
 

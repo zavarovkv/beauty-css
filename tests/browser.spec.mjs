@@ -199,6 +199,45 @@ for (const path of ["/examples/classless.html", "/examples/prose.html"]) {
   });
 }
 
+test("table rows and column headings share the same hairline on high-density screens", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({ baseURL, deviceScaleFactor: 2 });
+  try {
+    const page = await context.newPage();
+    for (const entry of ["classless", "prose"]) {
+      await page.goto(`/examples/${entry}.html`);
+      const table = page.locator("#wide-table");
+      for (const selector of ["thead th", "tbody td"]) {
+        const cell = table.locator(selector).first();
+        const rule = await cell.evaluate((node) => {
+          const after = getComputedStyle(node, "::after");
+          return {
+            color: after.borderBlockEndColor,
+            cellColor: getComputedStyle(node).borderBlockEndColor,
+            width: after.borderBlockEndWidth,
+            scale: after.scale,
+          };
+        });
+        expect(rule.color).toBe(rule.cellColor);
+        expect(rule.width).toBe("1px");
+        expect(rule.scale).toBe("1 0.5");
+      }
+      const data = table.locator("tbody td").first();
+      const heading = table.locator("thead th").first();
+      const color = await heading.evaluate((node) => getComputedStyle(node).borderBlockEndColor);
+      await expect(data).not.toHaveCSS("border-block-end-color", color);
+      await data.evaluate((node) => (node.style.borderBlockEnd = "none"));
+      expect(
+        await data.evaluate((node) => getComputedStyle(node, "::after").borderBlockEndStyle),
+      ).toBe("none");
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test("system dark scheme works without JavaScript; an explicit light choice wins", async ({
   browser,
   baseURL,

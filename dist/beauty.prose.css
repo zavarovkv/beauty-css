@@ -542,20 +542,21 @@
   }
 
   @media screen and (resolution >= 2x) {
-    :where(.beauty) :where(thead th):where(:not(.not-beauty, .not-beauty *)) {
+    :where(.beauty) :where(th, td):where(:not(.not-beauty, .not-beauty *)) {
       border-block-end-width: 0;
       position: relative;
     }
 
-    :where(.beauty) :where(thead th):where(:not(.not-beauty, .not-beauty *)):after {
+    :where(.beauty) :where(th, td):where(:not(.not-beauty, .not-beauty *)):after {
       content: "";
-      forced-color-adjust: none;
+      border-block-end: inherit;
+      transform-origin: bottom;
       pointer-events: none;
-      background: currentColor;
-      block-size: .5px;
+      border-block-end-width: 1px;
       position: absolute;
       inset-block-end: 0;
       inset-inline: 0;
+      scale: 1 .5;
     }
   }
 

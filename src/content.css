@@ -390,19 +390,20 @@
 }
 
 @media screen and (min-resolution: 2dppx) {
-  :where(thead th) {
+  :where(th, td) {
     position: relative;
     border-block-end-width: 0;
   }
 
-  :where(thead th)::after {
+  :where(th, td)::after {
     content: "";
     position: absolute;
     inset-inline: 0;
     inset-block-end: 0;
-    block-size: 0.5px;
-    background: currentColor;
-    forced-color-adjust: none;
+    border-block-end: inherit;
+    border-block-end-width: 1px;
+    transform-origin: bottom;
+    scale: 1 0.5;
     pointer-events: none;
   }
 }
