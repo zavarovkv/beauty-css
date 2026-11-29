@@ -525,6 +525,10 @@
     vertical-align: top;
   }
 
+  :where(.beauty) :where(th:first-child, td:first-child):where(:not(.not-beauty, .not-beauty *)) {
+    padding-inline-start: 0;
+  }
+
   :where(.beauty) :where(.beauty-align-end):where(:not(.not-beauty, .not-beauty *)) {
     text-align: end;
   }

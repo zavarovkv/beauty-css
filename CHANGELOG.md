@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align the start of the first table column with the surrounding text.
+
 - Give table rows and column headings equal divider thickness on high-density screens while retaining their respective colors.
 
 - Hide the scrollbar on wide table wrappers while preserving native horizontal scrolling.

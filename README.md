@@ -430,6 +430,7 @@ image captions keep their own alignment. The decorative dash can be hidden from 
 
 ### Tables
 
+The first cell in each row starts flush with the table edge. Other cells keep their configured padding.
 Column headings in `<thead>` use a 1.2 line height. Their last lines align just above
 a rule in the heading text color. Body rows use the muted border color. Both rules are 1 CSS px
 on standard screens and in print, and 0.5 CSS px on screens with a pixel ratio of 2 or higher. All semantic tables

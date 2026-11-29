@@ -167,6 +167,15 @@ for (const path of ["/examples/classless.html", "/examples/prose.html"]) {
           .toBeGreaterThan(0);
       }
       const headers = page.locator("#wide-table thead th");
+      const cells = page.locator("#wide-table tbody tr").first().locator("td");
+      for (const row of [headers, cells]) {
+        await expect(row.first()).toHaveCSS("padding-inline-start", "0px");
+        expect(
+          await row
+            .nth(1)
+            .evaluate((cell) => parseFloat(getComputedStyle(cell).paddingInlineStart)),
+        ).toBeGreaterThan(0);
+      }
       await headers.nth(1).evaluate((cell) => {
         cell.innerHTML = "Last<br>visit";
       });
