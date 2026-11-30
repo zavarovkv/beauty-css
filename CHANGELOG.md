@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fit scrollable tables to the printed page and wrap long values inside cells. Allow 5.375 KiB gzip for the minified entries.
+
 - Align the start of the first table column with the surrounding text.
 
 - Give table rows and column headings equal divider thickness on high-density screens while retaining their respective colors.

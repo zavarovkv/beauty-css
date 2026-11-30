@@ -468,6 +468,19 @@
 }
 
 @media print {
+  :where(.beauty-scroll) {
+    overflow: visible;
+  }
+
+  :where(.beauty-scroll > table) {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.beauty-scroll > table :is(code, time, .beauty-nowrap)) {
+    white-space: normal;
+  }
+
   :where(:root) {
     --beauty-background: #ffffff;
     --beauty-text: #000000;

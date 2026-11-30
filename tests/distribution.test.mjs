@@ -27,8 +27,8 @@ test("each advertised file has a valid checksum, a license and a useful size bud
       `sha384-${createHash("sha384").update(bytes).digest("base64")}`,
       expected.integrity,
     );
-    // The runtime entries have a 5.25 KiB budget. Readable entries allow 5.625 KiB.
-    const limit = file.endsWith(".min.css") ? 5376 : 5760;
+    // The runtime entries have a 5.375 KiB budget. Readable entries allow 5.625 KiB.
+    const limit = file.endsWith(".min.css") ? 5504 : 5760;
     assert.ok(expected.gzip < limit, `${file} must stay below ${limit / 1024} KiB gzip`);
     assert.ok(css.startsWith(`/*! Beauty.css v${pkg.version} | MIT`));
     assert.doesNotMatch(

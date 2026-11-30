@@ -620,6 +620,19 @@
   }
 
   @media print {
+    :where(.beauty-scroll):where(:not(.not-beauty, .not-beauty *)) {
+      overflow: visible;
+    }
+
+    :where(.beauty-scroll > table):where(:not(.not-beauty, .not-beauty *)) {
+      table-layout: fixed;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.beauty-scroll > table :is(code, time, .beauty-nowrap)):where(:not(.not-beauty, .not-beauty *)) {
+      white-space: normal;
+    }
+
     :where(:root):where(:not(.not-beauty, .not-beauty *)) {
       --beauty-background: #fff;
       --beauty-text: #000;
