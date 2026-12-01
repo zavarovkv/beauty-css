@@ -584,7 +584,7 @@ Both work in classless and prose entries, using the host's heading font and pale
 Values use tabular numerals and scale from 2.5rem to 3.5rem; override
 `--beauty-stat-size` (default: `clamp(2.5rem, 12vw, 3.5rem)`) to suit the available space.
 `--beauty-stat-color` controls their color (default: `var(--beauty-link)`).
-The host owns the grid, spacing and number formatting. Keep values as text with
+The value uses a line height of 1, with a baseline-aligned unit at 0.66em. Labels use regular 0.875rem text in the muted color with a line height of 1.25. The host owns the grid, spacing and number formatting. Keep values as text with
 native semantics; do not turn them into headings just to make them larger.
 Use `.beauty-stat-unit` inside a value for a smaller, baseline-aligned unit or
 compact-number suffix. Include a nonbreaking space before the unit in the markup

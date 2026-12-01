@@ -675,11 +675,11 @@
   font-weight: var(--beauty-heading-weight);
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.04em;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 :where(.beauty-stat-unit) {
-  font-size: 0.45em;
+  font-size: 0.66em;
   letter-spacing: normal;
 }
 
@@ -687,7 +687,7 @@
   color: var(--beauty-muted);
   font-size: 0.875rem;
   font-weight: var(--beauty-font-weight);
-  line-height: var(--beauty-line-height);
+  line-height: 1.25;
 }
 
 /* Number markers for semantic steps; the host owns size and placement. */

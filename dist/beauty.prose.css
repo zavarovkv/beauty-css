@@ -767,19 +767,19 @@
     font-weight: var(--beauty-heading-weight);
     font-variant-numeric: lining-nums tabular-nums;
     letter-spacing: -.04em;
-    line-height: 1.1;
+    line-height: 1;
   }
 
   :where(.beauty) :where(.beauty-stat-unit):where(:not(.not-beauty, .not-beauty *)) {
     letter-spacing: normal;
-    font-size: .45em;
+    font-size: .66em;
   }
 
   :where(.beauty) :where(.beauty-stat-label):where(:not(.not-beauty, .not-beauty *)) {
     color: var(--beauty-muted);
     font-size: .875rem;
     font-weight: var(--beauty-font-weight);
-    line-height: var(--beauty-line-height);
+    line-height: 1.25;
   }
 
   :where(.beauty) :where(.beauty-step-marker):where(:not(.not-beauty, .not-beauty *)) {

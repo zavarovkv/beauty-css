@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align numeric highlights with price typography: compact value and label leading and a two-thirds-size unit.
+
 - Fit scrollable tables to the printed page and wrap long values inside cells. Allow 5.375 KiB gzip for the minified entries.
 
 - Align the start of the first table column with the surrounding text.
