@@ -141,7 +141,8 @@ function home(lang) {
     hover: t("Наведение", "Hover"),
     border: t("Разделители", "Content borders"),
     "control-border": t("Границы полей", "Control borders"),
-    danger: t("Ошибка", "Invalid field"),
+    success: t("Рост", "Increase"),
+    danger: t("Ошибка или снижение", "Error or decrease"),
     surface: t("Поверхность", "Surface"),
     mark: t("Выделение", "Highlight"),
   };

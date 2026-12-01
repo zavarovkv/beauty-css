@@ -161,8 +161,12 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem 1rem;
 }
-.sample .beauty-stat-label {
+.sample .beauty-stat-delta {
   grid-row: 2;
+  margin: 0;
+}
+.sample .beauty-stat-label {
+  grid-row: 3;
 }
 .sample .beauty-stat-value {
   grid-row: 1;

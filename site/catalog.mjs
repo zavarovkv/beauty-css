@@ -162,6 +162,7 @@ H<sub>2</sub>O · x<sup>2</sup> · <small>${t("небольшое уточнен
           html: `<dl>
   <dt class="beauty-stat-label">${t("Выполнено задач", "Tasks completed")}</dt>
   <dd class="beauty-stat-value">120</dd>
+  <dd class="beauty-stat-delta" data-direction="up">+8 ${t("за вчера", "yesterday")}</dd>
   <dt class="beauty-stat-label">${t("Обработано токенов", "Tokens processed")}</dt>
   <dd class="beauty-stat-value"><data value="1900000" title="1 900 000">${t("1,9", "1.9")}<small class="beauty-stat-unit">&nbsp;${t("млн", "M")}</small></data></dd>
 </dl>`,

@@ -683,11 +683,28 @@
   letter-spacing: normal;
 }
 
-:where(.beauty-stat-label) {
-  color: var(--beauty-muted);
-  font-size: 0.875rem;
+:where(.beauty-stat-label, .beauty-stat-delta) {
   font-weight: var(--beauty-font-weight);
   line-height: 1.25;
+}
+
+:where(.beauty-stat-label) {
+  color: var(--beauty-text);
+  font-size: 1rem;
+}
+
+:where(.beauty-stat-delta) {
+  color: var(--beauty-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.beauty-stat-delta[data-direction="up"]) {
+  color: var(--beauty-success);
+}
+
+:where(.beauty-stat-delta[data-direction="down"]) {
+  color: var(--beauty-danger);
 }
 
 /* Number markers for semantic steps; the host owns size and placement. */

@@ -28,6 +28,7 @@
   --beauty-hover: #b73700;
   --beauty-border: #d5dadd;
   --beauty-control-border: #7d8892;
+  --beauty-success: #24753a;
   --beauty-danger: #b42318;
   --beauty-surface: #f5f6f7;
   --beauty-mark: #fff0b3;
@@ -135,6 +136,7 @@
     --beauty-hover: #ff986c;
     --beauty-border: #454b51;
     --beauty-control-border: #737e88;
+    --beauty-success: #79d795;
     --beauty-danger: #ff8c85;
     --beauty-surface: #25292d;
     --beauty-mark: #514513;
@@ -151,6 +153,7 @@
   --beauty-hover: #ff986c;
   --beauty-border: #454b51;
   --beauty-control-border: #737e88;
+  --beauty-success: #79d795;
   --beauty-danger: #ff8c85;
   --beauty-surface: #25292d;
   --beauty-mark: #514513;

@@ -164,7 +164,8 @@ Dark mode follows the system preference or your explicit theme choice.
 | `--beauty-hover`          | <img src="docs/colors/b73700.svg" width="16" height="16" alt=""> `#b73700` | <img src="docs/colors/ff986c.svg" width="16" height="16" alt=""> `#ff986c` | Link and button hover        |
 | `--beauty-border`         | <img src="docs/colors/d5dadd.svg" width="16" height="16" alt=""> `#d5dadd` | <img src="docs/colors/454b51.svg" width="16" height="16" alt=""> `#454b51` | Quiet content rules          |
 | `--beauty-control-border` | <img src="docs/colors/7d8892.svg" width="16" height="16" alt=""> `#7d8892` | <img src="docs/colors/737e88.svg" width="16" height="16" alt=""> `#737e88` | Visible control boundaries   |
-| `--beauty-danger`         | <img src="docs/colors/b42318.svg" width="16" height="16" alt=""> `#b42318` | <img src="docs/colors/ff8c85.svg" width="16" height="16" alt=""> `#ff8c85` | Invalid field boundary       |
+| `--beauty-success`        | <img src="docs/colors/24753a.svg" width="16" height="16" alt=""> `#24753a` | <img src="docs/colors/79d795.svg" width="16" height="16" alt=""> `#79d795` | Positive numeric change      |
+| `--beauty-danger`         | <img src="docs/colors/b42318.svg" width="16" height="16" alt=""> `#b42318` | <img src="docs/colors/ff8c85.svg" width="16" height="16" alt=""> `#ff8c85` | Invalid fields and decreases |
 | `--beauty-surface`        | <img src="docs/colors/f5f6f7.svg" width="16" height="16" alt=""> `#f5f6f7` | <img src="docs/colors/25292d.svg" width="16" height="16" alt=""> `#25292d` | Code and read-only controls  |
 | `--beauty-mark`           | <img src="docs/colors/fff0b3.svg" width="16" height="16" alt=""> `#fff0b3` | <img src="docs/colors/514513.svg" width="16" height="16" alt=""> `#514513` | Highlight background         |
 
@@ -584,7 +585,7 @@ Both work in classless and prose entries, using the host's heading font and pale
 Values use tabular numerals and scale from 2.5rem to 3.5rem; override
 `--beauty-stat-size` (default: `clamp(2.5rem, 12vw, 3.5rem)`) to suit the available space.
 `--beauty-stat-color` controls their color (default: `var(--beauty-link)`).
-The value uses a line height of 1, with a baseline-aligned unit at 0.66em. Labels use regular 0.875rem text in the muted color with a line height of 1.25. The host owns the grid, spacing and number formatting. Keep values as text with
+The value uses a line height of 1, with a baseline-aligned unit at 0.66em. Labels use regular 1rem body text. An optional `.beauty-stat-delta` uses smaller 0.8125rem muted text. Set `data-direction="up"` or `"down"` for a green or red change. Include the sign in the text so it remains clear in print and to screen readers. The host owns the grid, spacing and number formatting. Keep values as text with
 native semantics; do not turn them into headings just to make them larger.
 Use `.beauty-stat-unit` inside a value for a smaller, baseline-aligned unit or
 compact-number suffix. Include a nonbreaking space before the unit in the markup
@@ -596,6 +597,7 @@ and its title when the displayed number is rounded.
 <dl>
   <dt class="beauty-stat-label">Tasks completed</dt>
   <dd class="beauty-stat-value">120</dd>
+  <dd class="beauty-stat-delta" data-direction="up">+8 yesterday</dd>
 </dl>
 ```
 
