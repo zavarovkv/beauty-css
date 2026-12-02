@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Center inline SVG link icons on the capital letters of the surrounding font.
+- Center inline SVG link icons on the x-height of the surrounding font.
 
 - Give numeric labels body text color and add a smaller signed change with light and dark palette support.
 

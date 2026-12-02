@@ -345,8 +345,7 @@
   display: inline-block;
   inline-size: 1em;
   block-size: 1em;
-  vertical-align: -0.125em;
-  vertical-align: calc((1cap - 1em) / 2);
+  vertical-align: calc((1ex - 1em) / 2);
 }
 
 :where(figcaption) {
