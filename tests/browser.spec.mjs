@@ -132,6 +132,15 @@ test("reading text is responsive and compound links underline only their label",
   const iconBox = await page.locator("#compound-icon svg").boundingBox();
   expect(iconBox.width).toBeCloseTo(16, 1);
   expect(iconBox.height).toBeCloseTo(16, 1);
+  const capCenter = await page.locator("#compound-label").evaluate((label) => {
+    const cap = document.createElement("span");
+    cap.style.cssText = "display:inline-block;width:0;height:1cap;vertical-align:baseline";
+    label.append(cap);
+    const { top, height } = cap.getBoundingClientRect();
+    cap.remove();
+    return top + height / 2;
+  });
+  expect(Math.abs(iconBox.y + iconBox.height / 2 - capCenter)).toBeLessThan(0.1);
   expect(
     await page.locator("#reading").evaluate((node) => node.getBoundingClientRect().height),
   ).toBeCloseTo(beforeIcon, 1);

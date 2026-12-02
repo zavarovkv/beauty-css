@@ -358,8 +358,8 @@ no text rewriting or JavaScript is used.
 For a compound link, put its text in `<span class="beauty-link-label">` and its trailing arrow in
 `<span class="beauty-link-icon" aria-hidden="true">`. Only the label is underlined; the icon keeps
 the text color and the base text weight. Both use the same native decoration settings as ordinary links.
-The icon wrapper also accepts a decorative inline SVG: it is sized to `1em` with a `-0.125em`
-baseline adjustment. The host owns its path and stroke; use `currentColor`, `aria-hidden="true"`
+An inline SVG in the icon wrapper is sized to `1em` and centered on the capital letters of the
+surrounding text. The host supplies its path and stroke. Use `currentColor`, `aria-hidden="true"`
 and `focusable="false"`. Unicode icons remain supported.
 
 | Variable                         | Default        | Purpose                              |

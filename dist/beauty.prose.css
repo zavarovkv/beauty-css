@@ -498,6 +498,7 @@
 
   :where(.beauty) :where(.beauty-link-icon > svg):where(:not(.not-beauty, .not-beauty *)) {
     vertical-align: -.125em;
+    vertical-align: calc(.5cap - .5em);
     block-size: 1em;
     inline-size: 1em;
     display: inline-block;
