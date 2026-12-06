@@ -11,13 +11,15 @@ test("the real tarball installs offline and exposes both CSS entries without bui
   t.after(() => rm(temporary, { recursive: true, force: true }));
   const cwd = fileURLToPath(new URL("../", import.meta.url));
   const cache = join(temporary, "cache");
-  const [packed] = JSON.parse(
+  const result = JSON.parse(
     execFileSync(
       "npm",
       ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary, "--cache", cache],
       { cwd, encoding: "utf8" },
     ),
   );
+  // npm 10 returns a list; npm 12 keys the same metadata by package name.
+  const [packed] = Object.values(result);
   const files = packed.files.map(({ path }) => path);
   for (const name of [
     "package.json",
