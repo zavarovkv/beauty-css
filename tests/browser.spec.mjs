@@ -358,6 +358,26 @@ test("both entries restore the print palette and honor consumer overrides", asyn
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(surface)).toHaveCSS("background-color", "rgb(255, 255, 255)");
     await expect(page.locator("#paragraph")).toHaveCSS("color", "rgb(0, 0, 0)");
+    await page.locator(surface).evaluate((node) => {
+      node.insertAdjacentHTML(
+        "beforeend",
+        '<span class="beauty-stat-delta" data-direction="up">+1</span>' +
+          '<span class="beauty-stat-delta" data-direction="down">−1</span>' +
+          '<input id="print-control" aria-label="Example">',
+      );
+    });
+    await expect(page.locator('[data-direction="up"]').last()).toHaveCSS(
+      "color",
+      "rgb(36, 117, 58)",
+    );
+    await expect(page.locator('[data-direction="down"]').last()).toHaveCSS(
+      "color",
+      "rgb(180, 35, 24)",
+    );
+    await expect(page.locator("#print-control")).toHaveCSS(
+      "border-top-color",
+      "rgb(125, 136, 146)",
+    );
     await page.addStyleTag({
       content: `@media print { ${root} {
       --beauty-text: #222; --beauty-heading: #111; --beauty-link: #123; --beauty-background: #eee;

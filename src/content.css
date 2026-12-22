@@ -488,6 +488,9 @@
     --beauty-muted: #444444;
     --beauty-link: #000000;
     --beauty-border: #999999;
+    --beauty-control-border: #7d8892;
+    --beauty-success: #24753a;
+    --beauty-danger: #b42318;
     --beauty-surface: #f5f6f7;
     --beauty-mark: #fff0b3;
     color-scheme: light;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Print status text and form borders in the light palette even when the screen is dark.
+
 - Center inline SVG link icons on the x-height of the surrounding font.
 
 - Give numeric labels body text color and add a smaller signed change with light and dark palette support.
