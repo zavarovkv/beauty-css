@@ -119,11 +119,10 @@ This helper belongs to the classless page entry; the prose entry leaves host nav
 
 ## Load from a CDN
 
-Published npm versions are also available through jsDelivr. For example, the stable 0.3.0 release
-can be loaded directly without npm or a build step:
+You can load Beauty.css 0.5.0 directly from jsDelivr.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beauty-css@0.3.0/dist/beauty.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beauty-css@0.5.0/dist/beauty.min.css" />
 ```
 
 For a prose container, use `dist/beauty.prose.min.css` instead. Pin an exact version; change the

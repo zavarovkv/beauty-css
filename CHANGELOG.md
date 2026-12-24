@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-24
+
 - Print status text and form borders in the light palette even when the screen is dark.
 
 - Center inline SVG link icons on the x-height of the surrounding font.
