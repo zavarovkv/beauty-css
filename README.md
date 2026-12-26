@@ -240,6 +240,7 @@ sizing. H3–H6 retain the browser's native hierarchy.
 | `--beauty-link-decoration`     | `underline`                                                | Link decoration line                |
 | `--beauty-link-border`         | `0 solid transparent`                                      | Optional link bottom rule           |
 | `--beauty-link-border-hover`   | `var(--beauty-hover)`                                      | Hovered link rule color             |
+| `--beauty-focus-outline`       | `2px solid var(--beauty-link)`                             | Keyboard focus outline              |
 | `--beauty-focus-offset`        | `3px`                                                      | Keyboard focus offset               |
 | `--beauty-quote-border`        | `2px solid var(--beauty-border)`                           | Quotation leading rule              |
 | `--beauty-quote-inset`         | `0`                                                        | Quotation inline margins            |

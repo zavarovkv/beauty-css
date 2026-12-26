@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share the rounded keyboard focus outline across controls in both entries. Customize it with `--beauty-focus-outline`. Forced colors use a 2px system highlight.
+
 ## 0.5.0 — 2026-12-24
 
 - Print status text and form borders in the light palette even when the screen is dark.

@@ -66,6 +66,7 @@
   --beauty-link-icon-gap: 0.35em;
   --beauty-link-border: 0 solid transparent;
   --beauty-link-border-hover: var(--beauty-hover);
+  --beauty-focus-outline: 2px solid var(--beauty-link);
   --beauty-focus-offset: 3px;
   --beauty-quote-border: 2px solid var(--beauty-border);
   --beauty-quote-inset: 0;
@@ -158,4 +159,10 @@
   --beauty-surface: #25292d;
   --beauty-mark: #514513;
   color-scheme: dark;
+}
+
+@media (forced-colors: active) {
+  :where(:root) {
+    --beauty-focus-outline: 2px solid Highlight !important;
+  }
 }

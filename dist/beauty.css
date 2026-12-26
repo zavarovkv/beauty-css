@@ -67,6 +67,7 @@
     --beauty-link-icon-gap: .35em;
     --beauty-link-border: 0 solid transparent;
     --beauty-link-border-hover: var(--beauty-hover);
+    --beauty-focus-outline: 2px solid var(--beauty-link);
     --beauty-focus-offset: 3px;
     --beauty-quote-border: 2px solid var(--beauty-border);
     --beauty-quote-inset: 0;
@@ -159,6 +160,12 @@
     --beauty-surface: #25292d;
     --beauty-mark: #514513;
     color-scheme: dark;
+  }
+
+  @media (forced-colors: active) {
+    :where(:root):where(:not(.not-beauty, .not-beauty *)) {
+      --beauty-focus-outline: 2px solid Highlight !important;
+    }
   }
 
   :where(*):where(:not(.not-beauty, .not-beauty *)), :where(*):where(:not(.not-beauty, .not-beauty *)):before, :where(*):where(:not(.not-beauty, .not-beauty *)):after {
@@ -292,9 +299,12 @@
     display: inline-block;
   }
 
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible:where(:not(.not-beauty, .not-beauty *)) {
-    outline: 2px solid var(--beauty-link);
-    outline-offset: var(--beauty-focus-offset);
+  @media screen {
+    :focus-visible:where(:not(.not-beauty, .not-beauty *)) {
+      outline: var(--beauty-focus-outline);
+      outline-offset: var(--beauty-focus-offset);
+      border-radius: 3px;
+    }
   }
 
   :where(strong, b, dt):where(:not(.not-beauty, .not-beauty *)) {
@@ -1001,7 +1011,7 @@
     padding: .65em .8em;
   }
 
-  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea):where(:not(.not-beauty, .not-beauty *)) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"]), select, textarea):where(:not(.not-beauty, .not-beauty *)) {
     inline-size: 100%;
     margin-block-end: 1em;
     display: block;
@@ -1050,12 +1060,12 @@
     text-decoration: none;
   }
 
-  :where(button:hover, input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover, .beauty-button:hover):where(:not(.not-beauty, .not-beauty *)) {
+  :where(:is(button, input[type="button"], input[type="submit"], input[type="reset"], .beauty-button):hover):where(:not(.not-beauty, .not-beauty *)) {
     border-color: var(--beauty-hover);
     background: var(--beauty-hover);
   }
 
-  :where(button:disabled, input:disabled, select:disabled, textarea:disabled):where(:not(.not-beauty, .not-beauty *)) {
+  :where(:is(button, input, select, textarea):disabled):where(:not(.not-beauty, .not-beauty *)) {
     opacity: .55;
     cursor: not-allowed;
   }

@@ -306,6 +306,33 @@ test("native controls, inline quotations, focus and hidden content keep their me
   await expect(page.getByText("Native disclosure needs no script.")).toBeVisible();
 });
 
+test("focus outlines follow the shared tokens and respect forced colors", async ({
+  page,
+  browserName,
+}) => {
+  for (const entry of ["classless", "prose"]) {
+    await page.goto(`/examples/${entry}.html`);
+    const root = entry === "prose" ? ".beauty" : ":root";
+    await page.addStyleTag({
+      content: `${root} {
+      --beauty-focus-outline: 1px solid #1464a0;
+      --beauty-focus-offset: 4px;
+    }`,
+    });
+    const link = page.locator("#content-link");
+    await link.focus();
+    await expect(link).toHaveCSS("outline-color", "rgb(20, 100, 160)");
+    await expect(link).toHaveCSS("outline-width", "1px");
+    await expect(link).toHaveCSS("outline-offset", "4px");
+    await expect(link).toHaveCSS("border-top-left-radius", "3px");
+    if (browserName === "chromium") {
+      await page.emulateMedia({ forcedColors: "active" });
+      await expect(link).toHaveCSS("outline-width", "2px");
+      await page.emulateMedia({ forcedColors: "none" });
+    }
+  }
+});
+
 test("right-to-left prose puts the quotation rule on the reading edge", async ({ page }) => {
   await page.goto("/examples/rtl.html");
   await expect(page.locator("blockquote")).toHaveCSS("border-right-width", "2px");

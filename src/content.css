@@ -134,9 +134,12 @@
   font-weight: var(--beauty-font-weight);
 }
 
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--beauty-link);
-  outline-offset: var(--beauty-focus-offset);
+@media screen {
+  :focus-visible {
+    outline: var(--beauty-focus-outline);
+    outline-offset: var(--beauty-focus-offset);
+    border-radius: 3px;
+  }
 }
 
 :where(strong, b, dt) {
