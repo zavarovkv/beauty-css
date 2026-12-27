@@ -25,6 +25,18 @@
       "gzip": 5439,
       "sha256": "c92eb94602c5f239a4b39dedce4e51c508edbd88fc701317c7198994e4f7f871",
       "integrity": "sha384-baz/eip6c2qlObQSUhxGMCSB61ZKjo2moaNbsXa1rT+ke6k5DoUbni5zt7lYKW31"
+    },
+    "beauty.file-picker.css": {
+      "bytes": 3392,
+      "gzip": 871,
+      "sha256": "996c0c9f90de6137e86962526fbcbb1896466d6254ee19811a365fce218a3cc2",
+      "integrity": "sha384-7F1g8sEfoFN6sSKrMePWl46SfQoRWztx8t4sCF8vDVzDTPI2Yt52//SpUBVNWICt"
+    },
+    "beauty.file-picker.min.css": {
+      "bytes": 2814,
+      "gzip": 813,
+      "sha256": "4ba1f2ff5f3edc6135c335bdb7af5f8fdac701bbab867a0cf8151e9a26b5559c",
+      "integrity": "sha384-oNCphzKCYWdq3XpdC2TBqcYcMdSNFPTSjCHk3A8fO1ozx2jSgF9m1MFWhLsvj0k3"
     }
   }
 }

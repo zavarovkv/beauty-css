@@ -744,3 +744,21 @@ test("editorial numerals and hanging quotes stay scoped and preserve the text", 
     await page.emulateMedia({ media: "screen" });
   }
 });
+
+test("file picker keeps the native input, regular label and visible focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const picker = page.locator(".beauty-file-picker");
+  const input = picker.locator('input[type="file"]');
+  await expect(picker.locator("label")).toHaveCSS("font-weight", "400");
+  await expect(picker.locator("rect")).toHaveCSS("animation-name", "none");
+  await input.focus();
+  await expect(picker).toHaveCSS("outline-style", "solid");
+  expect(await input.boundingBox()).toEqual(await picker.boundingBox());
+  await input.setInputFiles({
+    name: "note.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("OK"),
+  });
+  await expect(picker.locator("label")).toHaveText("note.txt");
+});

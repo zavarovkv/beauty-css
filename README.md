@@ -148,6 +148,26 @@ It uses the same source as the classless entry. Choose one entry per page.
 Add `.not-beauty` to an embedded component to exclude it and its descendants from selector styling.
 Normal CSS inheritance still applies; set that component's own font and colors if needed.
 
+### File picker
+
+Load `dist/beauty.file-picker.min.css` after either base stylesheet on pages with a file picker.
+With a bundler, import `beauty-css/file-picker`. For the prose entry, keep the picker inside `.beauty`.
+
+```html
+<div class="beauty-file-picker">
+  <svg class="beauty-file-outline" aria-hidden="true">
+    <rect width="100%" height="100%" rx="14" />
+  </svg>
+  <input type="file" id="document" name="document" />
+  <label for="document">Choose or drop a file</label>
+</div>
+```
+
+The native input covers the entire area. Provide a unique ID for each input and match it
+with the label's `for` attribute. The label uses the normal text weight. Your application
+can show the selected file name on `change` and set `data-dragging` on the wrapper while
+a file is over it. Remove the attribute on drag leave or drop.
+
 ## Color palette
 
 Beauty includes matching light and dark palettes. Each sample shows the exact color next to its HEX code.
@@ -679,7 +699,7 @@ After editing a source file, rebuild it with `npm run build` and `npm run build:
 | `tests/`   | Distribution, contrast, markup and browser behavior checks       |
 | `docs/`    | Architecture and release process                                 |
 
-`npm run build` generates readable/minified classless and prose files. Parsed selectors are scoped
+`npm run build` generates readable/minified classless, prose and optional file picker files. Parsed selectors are scoped
 with PostCSS; Lightning CSS validates and minifies the results. The [distribution manifest](dist/manifest.json) records exact sizes and checksums.
 `dist/manifest.json` records version, byte/gzip sizes, SHA-256 and SHA-384 integrity values.
 

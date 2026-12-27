@@ -3,7 +3,7 @@
 Beauty is a CSS product. The delivery contract is a file that a browser can load without a build,
 JavaScript, framework, font download or network dependency.
 
-## One source, two entries
+## Base styles and optional components
 
 The canonical CSS is split by responsibility, not by the website that first used it:
 
@@ -18,6 +18,10 @@ works on a parsed selector tree. Commas, quoted attributes and pseudo-elements a
 rewritten with regular expressions. Styles inside media and print rules follow the same path.
 Keep pseudo-elements outside `:where()`, for example `:where(input, textarea)::placeholder`;
 pseudo-elements inside its forgiving selector list are discarded by CSS parsers.
+
+The optional `file-picker.css` source builds separately as `beauty.file-picker.css`.
+It uses the tokens of either base entry and targets explicit component classes.
+File validation, selected file names and drag state belong to the host application.
 
 The build emits one cascade layer and no remote imports. Customization through ordinary CSS remains
 predictable. All public variables have a `--beauty-` prefix. Component-specific selectors, behavior,

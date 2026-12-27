@@ -52,20 +52,25 @@ export async function build(directory = new URL("../dist/", import.meta.url)) {
     ),
   );
   const page = await readFile(new URL("../src/page.css", import.meta.url), "utf8");
+  const picker = await readFile(new URL("../src/file-picker.css", import.meta.url), "utf8");
   await mkdir(directory, { recursive: true });
   const manifest = { name: pkg.name, version: pkg.version, files: {} };
 
-  for (const scoped of [false, true]) {
-    const source = [...shared, ...(scoped ? [] : [page])].join("\n");
+  for (const [entry, source] of [
+    ["beauty", [...shared, page].join("\n")],
+    ["beauty.prose", shared.join("\n")],
+    ["beauty.file-picker", picker],
+  ]) {
     const tree = postcss.parse(source);
     tree.walkRules((rule) => {
-      rule.selector = scopeSelector(rule.selector, scoped);
+      if (rule.parent.name === "keyframes") return;
+      rule.selector = scopeSelector(rule.selector, entry === "beauty.prose");
     });
     const layer = postcss.atRule({ name: "layer", params: "beauty" });
     layer.append(...tree.nodes);
     const css = layer.toString();
     for (const minify of [false, true]) {
-      const filename = `beauty${scoped ? ".prose" : ""}${minify ? ".min" : ""}.css`;
+      const filename = `${entry}${minify ? ".min" : ""}.css`;
       // Lightning CSS parses every declaration and emits interoperable plain CSS.
       const result = transform({ filename, code: Buffer.from(css), minify, errorRecovery: false });
       const content = Buffer.from(`${banner}\n${result.code.toString().trim()}\n`);

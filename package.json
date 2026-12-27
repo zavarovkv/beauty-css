@@ -28,6 +28,7 @@
   "exports": {
     ".": "./dist/beauty.css",
     "./prose": "./dist/beauty.prose.css",
+    "./file-picker": "./dist/beauty.file-picker.css",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },

@@ -22,6 +22,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const picker = document.querySelector("#demo-picker");
+  if (picker) {
+    const label = picker.labels[0];
+    const prompt = label.textContent;
+    picker.addEventListener("change", () => {
+      label.textContent = picker.files[0]?.name ?? prompt;
+    });
+  }
+
   const control = document.querySelector("#theme");
   if (control) {
     control.disabled = false;

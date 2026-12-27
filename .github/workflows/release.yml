@@ -49,7 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" dist/beauty.css dist/beauty.min.css dist/beauty.prose.css dist/beauty.prose.min.css dist/manifest.json beauty-css-*.tgz --clobber
+        run: gh release upload "$RELEASE_TAG" dist/beauty.css dist/beauty.min.css dist/beauty.prose.css dist/beauty.prose.min.css dist/beauty.file-picker.css dist/beauty.file-picker.min.css dist/manifest.json beauty-css-*.tgz --clobber
 
   publish:
     if: vars.NPM_PUBLISHING_ENABLED == 'true'

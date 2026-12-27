@@ -1,0 +1,110 @@
+:where(.beauty-file-picker) {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 7rem;
+  padding: 0.5rem;
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--beauty-heading) 2%, var(--beauty-background));
+}
+
+/* The native control receives clicks, keyboard focus and dropped files. */
+:where(.beauty-file-picker input[type="file"]) {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+  inline-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+:where(.beauty-file-picker input:disabled) {
+  cursor: not-allowed;
+}
+
+:where(.beauty-file-picker label) {
+  margin: 0;
+  text-align: center;
+  font-weight: var(--beauty-font-weight);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+:where(.beauty-file-outline) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--beauty-control-border);
+  stroke-width: 1.25;
+  stroke-dasharray: 6 4;
+}
+
+@media (max-width: 40rem) {
+  :where(.beauty-file-picker) {
+    min-block-size: 6rem;
+  }
+}
+
+@media (hover: hover) {
+  :where(.beauty-file-picker:has(input:enabled:hover)) {
+    background: color-mix(in srgb, var(--beauty-hover) 4%, var(--beauty-background));
+  }
+  :where(.beauty-file-picker:has(input:enabled:hover) > .beauty-file-outline) {
+    stroke: var(--beauty-hover);
+  }
+}
+
+:where(.beauty-file-picker:has(input:focus-visible)) {
+  outline: var(--beauty-focus-outline);
+  outline-offset: var(--beauty-focus-offset);
+}
+
+:where(.beauty-file-picker[data-dragging], .beauty-file-picker:has(input:active)) {
+  background: color-mix(in srgb, var(--beauty-hover) 8%, var(--beauty-background));
+}
+
+:where(.beauty-file-picker[data-dragging] > .beauty-file-outline) {
+  stroke: var(--beauty-hover);
+  stroke-width: 2;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(.beauty-file-picker) {
+    transition: background-color 0.18s ease;
+  }
+  :where(.beauty-file-outline) {
+    transition:
+      stroke 0.16s ease,
+      stroke-width 0.16s ease;
+  }
+  :where(.beauty-file-outline rect) {
+    animation: beauty-file-trace 1s linear infinite;
+  }
+  :where(.beauty-file-picker label) {
+    transition: transform 0.15s ease;
+  }
+  :where(.beauty-file-picker input:active + label) {
+    transform: scale(0.98);
+  }
+}
+
+/* Advance by one dash and gap per cycle. */
+@keyframes beauty-file-trace {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(.beauty-file-outline) {
+    stroke: ButtonText;
+  }
+}

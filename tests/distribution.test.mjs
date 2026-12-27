@@ -16,7 +16,13 @@ const manifest = JSON.parse(await readFile(new URL("manifest.json", directory), 
 
 test("each advertised file has a valid checksum, a license and a useful size budget", async () => {
   assert.equal(manifest.version, pkg.version);
-  assert.equal(Object.keys(manifest.files).length, 4);
+  assert.deepEqual(
+    Object.keys(manifest.files),
+    ["beauty", "beauty.prose", "beauty.file-picker"].flatMap((entry) => [
+      entry + ".css",
+      entry + ".min.css",
+    ]),
+  );
   for (const [file, expected] of Object.entries(manifest.files)) {
     const bytes = await readFile(new URL(file, directory));
     const css = bytes.toString();

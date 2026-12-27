@@ -1,0 +1,114 @@
+/*! Beauty.css v0.5.0 | MIT | github.com/zavarovkv/beauty-css */
+@layer beauty {
+  :where(.beauty-file-picker):where(:not(.not-beauty, .not-beauty *)) {
+    background: color-mix(in srgb, var(--beauty-heading) 2%, var(--beauty-background));
+    border-radius: .875rem;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+    min-block-size: 7rem;
+    padding: .5rem;
+    display: flex;
+    position: relative;
+  }
+
+  :where(.beauty-file-picker input[type="file"]):where(:not(.not-beauty, .not-beauty *)) {
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+    block-size: 100%;
+    inline-size: 100%;
+    margin: 0;
+    position: absolute;
+    inset: 0;
+  }
+
+  :where(.beauty-file-picker input:disabled):where(:not(.not-beauty, .not-beauty *)) {
+    cursor: not-allowed;
+  }
+
+  :where(.beauty-file-picker label):where(:not(.not-beauty, .not-beauty *)) {
+    text-align: center;
+    font-weight: var(--beauty-font-weight);
+    overflow-wrap: anywhere;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  :where(.beauty-file-outline):where(:not(.not-beauty, .not-beauty *)) {
+    pointer-events: none;
+    fill: none;
+    block-size: 100%;
+    inline-size: 100%;
+    stroke: var(--beauty-control-border);
+    stroke-width: 1.25px;
+    stroke-dasharray: 6 4;
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  @media (width <= 40rem) {
+    :where(.beauty-file-picker):where(:not(.not-beauty, .not-beauty *)) {
+      min-block-size: 6rem;
+    }
+  }
+
+  @media (hover: hover) {
+    :where(.beauty-file-picker:has(input:enabled:hover)):where(:not(.not-beauty, .not-beauty *)) {
+      background: color-mix(in srgb, var(--beauty-hover) 4%, var(--beauty-background));
+    }
+
+    :where(.beauty-file-picker:has(input:enabled:hover) > .beauty-file-outline):where(:not(.not-beauty, .not-beauty *)) {
+      stroke: var(--beauty-hover);
+    }
+  }
+
+  :where(.beauty-file-picker:has(input:focus-visible)):where(:not(.not-beauty, .not-beauty *)) {
+    outline: var(--beauty-focus-outline);
+    outline-offset: var(--beauty-focus-offset);
+  }
+
+  :where(.beauty-file-picker[data-dragging], .beauty-file-picker:has(input:active)):where(:not(.not-beauty, .not-beauty *)) {
+    background: color-mix(in srgb, var(--beauty-hover) 8%, var(--beauty-background));
+  }
+
+  :where(.beauty-file-picker[data-dragging] > .beauty-file-outline):where(:not(.not-beauty, .not-beauty *)) {
+    stroke: var(--beauty-hover);
+    stroke-width: 2px;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :where(.beauty-file-picker):where(:not(.not-beauty, .not-beauty *)) {
+      transition: background-color .18s;
+    }
+
+    :where(.beauty-file-outline):where(:not(.not-beauty, .not-beauty *)) {
+      transition: stroke .16s, stroke-width .16s;
+    }
+
+    :where(.beauty-file-outline rect):where(:not(.not-beauty, .not-beauty *)) {
+      animation: 1s linear infinite beauty-file-trace;
+    }
+
+    :where(.beauty-file-picker label):where(:not(.not-beauty, .not-beauty *)) {
+      transition: transform .15s;
+    }
+
+    :where(.beauty-file-picker input:active + label):where(:not(.not-beauty, .not-beauty *)) {
+      transform: scale(.98);
+    }
+  }
+
+  @keyframes beauty-file-trace {
+    to {
+      stroke-dashoffset: -10px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.beauty-file-outline):where(:not(.not-beauty, .not-beauty *)) {
+      stroke: buttontext;
+    }
+  }
+}

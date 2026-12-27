@@ -226,6 +226,14 @@ H<sub>2</sub>O · x<sup>2</sup> · <small>${t("небольшое уточнен
       ),
       examples: [
         {
+          title: t("Выбор файла · beauty.file-picker.css", "File picker · beauty.file-picker.css"),
+          html: `<div class="beauty-file-picker">
+  <svg class="beauty-file-outline" aria-hidden="true"><rect width="100%" height="100%" rx="14"/></svg>
+  <input id="demo-picker" type="file">
+  <label for="demo-picker">${t("Выберите или перетащите файл", "Choose or drop a file")}</label>
+</div>`,
+        },
+        {
           title: t("Текст и выбор", "Text and selection"),
           html: `<fieldset>
   <legend>${t("Ваши предпочтения", "Your preferences")}</legend>

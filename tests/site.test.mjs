@@ -94,7 +94,7 @@ test("the catalog demonstrates every public editorial helper and lists every tok
     const value = node.attrs?.find((attribute) => attribute.name === "class")?.value;
     for (const name of (value || "").split(/\s+/)) classes.add(name);
   });
-  for (const file of ["content", "forms", "page"]) {
+  for (const file of ["content", "forms", "page", "file-picker"]) {
     const css = await readFile(new URL(`../src/${file}.css`, import.meta.url), "utf8");
     for (const [selector] of css.matchAll(/\.beauty-[a-z-]+/g)) {
       assert.ok(classes.has(selector.slice(1)), `${selector} needs a live example`);
