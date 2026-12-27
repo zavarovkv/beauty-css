@@ -150,8 +150,12 @@ Normal CSS inheritance still applies; set that component's own font and colors i
 
 ### File picker
 
-Load `dist/beauty.file-picker.min.css` after either base stylesheet on pages with a file picker.
-With a bundler, import `beauty-css/file-picker`. For the prose entry, keep the picker inside `.beauty`.
+**Using Beauty.css 0.5.0 from npm?** The file picker is available on `main` and is not included in that release.
+Download [beauty.file-picker.min.css](https://github.com/zavarovkv/beauty-css/raw/326db067055826ea02f560f311196309dc0a9155/dist/beauty.file-picker.min.css)
+and load it after either base stylesheet.
+
+Packages built from `main` also support `import "beauty-css/file-picker"`.
+For the prose entry, keep the picker inside `.beauty`.
 
 ```html
 <div class="beauty-file-picker">

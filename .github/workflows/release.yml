@@ -26,6 +26,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: git diff --exit-code -- dist
+      - name: Verify CSS imports from the packed release
+        run: |
+          consumer=$(mktemp -d)
+          archive=$(npm pack --ignore-scripts --silent --pack-destination "$consumer")
+          cd "$consumer"
+          npm install --offline --ignore-scripts --no-audit --no-fund "./$archive"
+          node -e 'for (const entry of ["beauty-css", "beauty-css/prose", "beauty-css/file-picker"]) require.resolve(entry)'
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
 
