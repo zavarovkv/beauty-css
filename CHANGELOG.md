@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 — 2026-12-29
+
+- Replace the README screenshot with [a typography example in Hugo Mini](https://hugo-mini-demo.vercel.app/hello-world/). CSS rules are unchanged.
+
 ## 0.6.0 — 2026-12-29
 
 - Add an optional file picker with a native input, a regular-weight label and a dashed outline that respects reduced motion.

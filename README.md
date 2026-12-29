@@ -11,7 +11,9 @@ Style an entire page without adding classes, or use the prose stylesheet for one
 [![MIT license](https://img.shields.io/npm/l/beauty-css)](https://github.com/zavarovkv/beauty-css/blob/main/LICENSE)
 [![Build](https://github.com/zavarovkv/beauty-css/actions/workflows/ci.yml/badge.svg)](https://github.com/zavarovkv/beauty-css/actions/workflows/ci.yml)
 
-![The same article, links and table in the light and dark themes of Beauty.css](https://raw.githubusercontent.com/zavarovkv/beauty-css/main/docs/preview.png)
+**[See Beauty.css in action →](https://hugo-mini-demo.vercel.app/hello-world/)**
+
+Explore typography, tables, blockquotes and code in Hugo Mini, a theme built with Beauty.css and custom fonts.
 
 ## Quick start
 
@@ -28,7 +30,7 @@ Start a blog, a personal site or a documentation page. Beauty.css centers the co
 sets a comfortable line length and styles semantic HTML without extra classes.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beauty-css@0.6.0/dist/beauty.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beauty-css@0.6.1/dist/beauty.min.css" />
 ```
 
 **npm**
@@ -45,7 +47,7 @@ outside the article keep their styles.
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/beauty-css@0.6.0/dist/beauty.prose.min.css"
+  href="https://cdn.jsdelivr.net/npm/beauty-css@0.6.1/dist/beauty.prose.min.css"
 />
 ```
 

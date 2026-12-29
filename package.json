@@ -1,6 +1,6 @@
 {
   "name": "beauty-css",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Lightweight, classless CSS for typography, tables and forms. Style an entire page or just one article. No JavaScript or dependencies.",
   "type": "module",
   "license": "MIT",
