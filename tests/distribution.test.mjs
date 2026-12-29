@@ -93,9 +93,9 @@ test("all custom property references resolve to documented public tokens", async
     }
     for (const match of declaration.value.matchAll(/var\((--[\w-]+)/g)) references.add(match[1]);
   });
-  const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  const reference = await readFile(new URL("../docs/reference.md", import.meta.url), "utf8");
   for (const name of references) assert.ok(definitions.has(name), `${name} has no default`);
-  for (const name of definitions) assert.ok(readme.includes(name), `${name} is undocumented`);
+  for (const name of definitions) assert.ok(reference.includes(name), `${name} is undocumented`);
 });
 
 test("build artifacts are deterministic", async (t) => {

@@ -1,4 +1,4 @@
-/*! Beauty.css v0.5.0 | MIT | github.com/zavarovkv/beauty-css */
+/*! Beauty.css v0.6.0 | MIT | github.com/zavarovkv/beauty-css */
 @layer beauty {
   :where(.beauty-file-picker):where(:not(.not-beauty, .not-beauty *)) {
     background: color-mix(in srgb, var(--beauty-heading) 2%, var(--beauty-background));

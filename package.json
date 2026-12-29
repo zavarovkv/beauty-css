@@ -1,7 +1,7 @@
 {
   "name": "beauty-css",
-  "version": "0.5.0",
-  "description": "A lightweight CSS library for beautiful, readable websites.",
+  "version": "0.6.0",
+  "description": "Lightweight, classless CSS for typography, tables and forms. Style an entire page or just one article. No JavaScript or dependencies.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -18,11 +18,17 @@
   },
   "keywords": [
     "css",
-    "typography",
+    "classless-css",
     "classless",
+    "typography",
+    "semantic-html",
     "markdown",
+    "prose",
+    "minimal-css",
+    "css-library",
     "dark-mode",
-    "responsive"
+    "responsive",
+    "zero-dependencies"
   ],
   "style": "./dist/beauty.css",
   "exports": {

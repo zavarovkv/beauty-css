@@ -1,42 +1,42 @@
 {
   "name": "beauty-css",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "files": {
     "beauty.css": {
       "bytes": 36761,
       "gzip": 5883,
-      "sha256": "7c432bd0c7e7e2c24bac07cda3c051dd82ff902ef3b5d724f701d4d7a7641060",
-      "integrity": "sha384-G86E3JXoHFl261mydV7T6yor4Vl+GwfjanTl5igYcl2IcYhHj37M72FP2rhp9IQ6"
+      "sha256": "68d070dfee4a070978e481779dd5041ec4f4a79952ceafeac6ce626eaea8b9a4",
+      "integrity": "sha384-Ur314c6ideNRxtKS30tPs9Tj9PVvm96q6+DuqeKbRRPqxm/RGMDjpUNZIlyWNhdQ"
     },
     "beauty.min.css": {
       "bytes": 30689,
       "gzip": 5490,
-      "sha256": "25730e91387a051b1cf5a16e0a1eccf5429fc8ed837cee7e9ab3e81b1003f759",
-      "integrity": "sha384-l2sfc5bJkuAp2DkYh7O17iZnq9XBFZT1Ek3iOFjPKsShe0DhLs5uoPNykkdYXU22"
+      "sha256": "2cc6247720a4d584237d87839af6963ec30689eff37ce6c144f03bf13cb96bdd",
+      "integrity": "sha384-I1WvRfGGrW1idJzWF6cbGkmpcWD4m2abt3dcjoNDJ3nkpjtonIO6zYaM6BZ2GlPe"
     },
     "beauty.prose.css": {
       "bytes": 38258,
       "gzip": 5805,
-      "sha256": "f7698dcff8798ba012c22babf550a487b9e2ba09a87bd078fae0e0c848359351",
-      "integrity": "sha384-5jkyhAysOYAWKUNSQ95ShF1pK3aJzXwEEYW87Acvu0Fh6U5nsLm6BaoPTcGWbSKi"
+      "sha256": "e44e1f104b522d99582075281615b3bd09717ae20582cc4462df6c71a2177d8d",
+      "integrity": "sha384-nfCHde6EuJXffrtQ85nFnYt53EpNDFgFRVctaWaEa+q7qKI0T0O+zgTGm7H2t+uG"
     },
     "beauty.prose.min.css": {
       "bytes": 32381,
-      "gzip": 5439,
-      "sha256": "c92eb94602c5f239a4b39dedce4e51c508edbd88fc701317c7198994e4f7f871",
-      "integrity": "sha384-baz/eip6c2qlObQSUhxGMCSB61ZKjo2moaNbsXa1rT+ke6k5DoUbni5zt7lYKW31"
+      "gzip": 5440,
+      "sha256": "8ecefee03ed586a8aed84975b6deeee6453df17d70059955227c01d1ce897e82",
+      "integrity": "sha384-J/Jg91VLROCw6TcZflvqpIayTWnZFIbbqV2y+CY42PKFyLCuarIcgy9q/fljpXoj"
     },
     "beauty.file-picker.css": {
       "bytes": 3392,
       "gzip": 871,
-      "sha256": "996c0c9f90de6137e86962526fbcbb1896466d6254ee19811a365fce218a3cc2",
-      "integrity": "sha384-7F1g8sEfoFN6sSKrMePWl46SfQoRWztx8t4sCF8vDVzDTPI2Yt52//SpUBVNWICt"
+      "sha256": "62af9638e84fca253d850e6a0585bd0c6c6698eecaae3dbb38fecff8ca2d718e",
+      "integrity": "sha384-ZeNQQBrvKoAR2f+eyVnVjY853GuBV+dWGbpjmuUYw+/i32R52cY/YffokEO4o9FI"
     },
     "beauty.file-picker.min.css": {
       "bytes": 2814,
       "gzip": 813,
-      "sha256": "4ba1f2ff5f3edc6135c335bdb7af5f8fdac701bbab867a0cf8151e9a26b5559c",
-      "integrity": "sha384-oNCphzKCYWdq3XpdC2TBqcYcMdSNFPTSjCHk3A8fO1ozx2jSgF9m1MFWhLsvj0k3"
+      "sha256": "6617f5c6a360d20941c91a6a2805c391b5a29bd4aebb9cf1c2c4bbf5752dfd76",
+      "integrity": "sha384-8OiD59h7aoI2B1jHDAbzA6NW26CkkxcWjSHSIYtwdBgPFq+P6oSFKLkn2QERzsJg"
     }
   }
 }

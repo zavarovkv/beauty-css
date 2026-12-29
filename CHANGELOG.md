@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 — 2026-12-29
 
 - Add an optional file picker with a native input, a regular-weight label and a dashed outline that respects reduced motion.
-
 - Share the rounded keyboard focus outline across controls in both entries. Customize it with `--beauty-focus-outline`. Forced colors use a 2px system highlight.
+- Separate whole-page and article setup in the [quick start](https://github.com/zavarovkv/beauty-css#quick-start) and move the [CSS reference](https://github.com/zavarovkv/beauty-css/blob/main/docs/reference.md) into the documentation.
 
 ## 0.5.0 — 2026-12-24
 

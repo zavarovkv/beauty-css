@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-test("the real tarball installs offline and exposes both CSS entries without build tooling", async (t) => {
+test("the real tarball installs offline and exposes all three CSS entries without build tooling", async (t) => {
   const temporary = await mkdtemp(join(tmpdir(), "beauty-package-"));
   t.after(() => rm(temporary, { recursive: true, force: true }));
   const cwd = fileURLToPath(new URL("../", import.meta.url));
@@ -27,6 +27,7 @@ test("the real tarball installs offline and exposes both CSS entries without bui
     "LICENSE",
     "dist/beauty.css",
     "dist/beauty.prose.css",
+    "dist/beauty.file-picker.css",
     "dist/manifest.json",
   ])
     assert.ok(files.includes(name), name);
@@ -62,10 +63,14 @@ test("the real tarball installs offline and exposes both CSS entries without bui
     [
       "--input-type=module",
       "-e",
-      'console.log(import.meta.resolve("beauty-css"));console.log(import.meta.resolve("beauty-css/prose"));',
+      "for (const entry of process.argv.slice(1)) console.log(import.meta.resolve(entry));",
+      "beauty-css",
+      "beauty-css/prose",
+      "beauty-css/file-picker",
     ],
     { cwd: temporary, encoding: "utf8" },
   );
   assert.match(resolved, /dist\/beauty\.css/);
   assert.match(resolved, /dist\/beauty\.prose\.css/);
+  assert.match(resolved, /dist\/beauty\.file-picker\.css/);
 });
